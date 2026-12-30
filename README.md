@@ -25,7 +25,7 @@ Python, Flask, SQLite, Telegram Bot API (long polling), HTML/CSS (Jinja template
 [add 2 screenshots: Home page and the Telegram message]
 
 ## What I learned
-[2–3 honest sentences in your own words: SQL constraints, HTTP/Telegram API, Git]
+I have learned: SQL constraints, HTTP/Telegram API, Git
 
 ## Status and next steps
 Local version works. Planned: tests, deployment, Telegram Mini App, payer invites.
