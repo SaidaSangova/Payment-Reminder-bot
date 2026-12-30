@@ -39,11 +39,16 @@
 {% for item in items %}
   <article class="card">
     <div class="card-head">
-      <strong>{{ item.title }}</strong>
-      <form method="post" action="{{ url_for('delete_reminder', reminder_id=item.id) }}"
-            onsubmit="return confirm('Delete this reminder?')">
-        <button type="submit" class="danger">Delete</button>
-      </form>
+      <strong>{{ item.title }}{% if not item.active %} · ⏸ Paused{% endif %}</strong>
+      <div class="controls">
+        <form method="post" action="{{ url_for('toggle_reminder', reminder_id=item.id) }}">
+          <button type="submit">{{ "Pause" if item.active else "Resume" }}</button>
+        </form>
+        <form method="post" action="{{ url_for('delete_reminder', reminder_id=item.id) }}"
+              onsubmit="return confirm('Delete this reminder?')">
+          <button type="submit" class="danger">Delete</button>
+        </form>
+      </div>
     </div>
     <p class="meta">
       {{ "%.2f"|format(item.amount) }} {{ item.currency }} · {{ item.payer }}
