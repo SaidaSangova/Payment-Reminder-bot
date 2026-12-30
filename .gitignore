@@ -1,3 +1,9 @@
+.venv/
+.vscode/
 .env
-db.py
-git-practice
+__pycache__/
+*.db
+*.docx
+*.pdf
+git-practice/
+.DS_Store
