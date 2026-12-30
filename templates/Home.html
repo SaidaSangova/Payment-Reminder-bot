@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>{{ period }}</h1>
+
+<section class="summary">
+  <div><small>Expected</small><strong>{{ "%.2f"|format(expected) }}</strong></div>
+  <div><small>Received</small><strong>{{ "%.2f"|format(received) }}</strong></div>
+  <div><small>Still owed</small><strong>{{ "%.2f"|format(left) }}</strong></div>
+</section>
+
+{% for item in items %}
+  {% set status = item.status or "upcoming" %}
+  <article class="card">
+    <div class="card-head">
+      <strong>{{ item.title }}</strong>
+      <span class="badge {{ status }}">
+        {{ {"paid": "✅ Paid", "unpaid": "❌ Not paid",
+            "pending": "⏳ Pending", "upcoming": "🗓 Upcoming"}[status] }}
+      </span>
+    </div>
+    <p class="meta">
+      {{ "%.2f"|format(item.amount) }} {{ item.currency }} · {{ item.payer }}
+      · day {{ item.day_of_month }} at {{ item.remind_time }}
+    </p>
+    <div class="actions">
+      <form method="post" action="{{ url_for('mark', reminder_id=item.id, status='paid') }}">
+        <button type="submit" class="primary">✅ Paid</button>
+      </form>
+      <form method="post" action="{{ url_for('mark', reminder_id=item.id, status='unpaid') }}">
+        <button type="submit">❌ Not paid</button>
+      </form>
+    </div>
+  </article>
+{% else %}
+  <p class="empty">No reminders yet. Add one in the Reminders tab.</p>
+{% endfor %}
+{% endblock %}

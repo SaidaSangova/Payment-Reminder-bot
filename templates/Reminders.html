@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Reminders{% endblock %}
+
+{% block content %}
+<h1>Reminders</h1>
+
+{% if error %}
+  <p class="error" role="alert">{{ error }}</p>
+{% endif %}
+
+<form method="post" class="card">
+  <label>Title
+    <input name="title" required maxlength="80" value="{{ request.form.get('title', '') }}">
+  </label>
+  <div class="row">
+    <label>Amount
+      <input name="amount" type="number" step="0.01" min="0.01" required
+             value="{{ request.form.get('amount', '') }}">
+    </label>
+    <label>Currency
+      <input name="currency" maxlength="3" value="{{ request.form.get('currency', 'EUR') }}">
+    </label>
+  </div>
+  <label>Who pays? (leave empty for "Me")
+    <input name="payer" maxlength="40" value="{{ request.form.get('payer', '') }}">
+  </label>
+  <div class="row">
+    <label>Day of month (1–28)
+      <input name="day" type="number" min="1" max="28" required
+             value="{{ request.form.get('day', '') }}">
+    </label>
+    <label>Time
+      <input name="time" type="time" value="{{ request.form.get('time', '09:00') }}">
+    </label>
+  </div>
+  <button type="submit" class="primary">Add reminder</button>
+</form>
+
+{% for item in items %}
+  <article class="card">
+    <div class="card-head">
+      <strong>{{ item.title }}</strong>
+      <form method="post" action="{{ url_for('delete_reminder', reminder_id=item.id) }}"
+            onsubmit="return confirm('Delete this reminder?')">
+        <button type="submit" class="danger">Delete</button>
+      </form>
+    </div>
+    <p class="meta">
+      {{ "%.2f"|format(item.amount) }} {{ item.currency }} · {{ item.payer }}
+      · day {{ item.day_of_month }} at {{ item.remind_time }}
+    </p>
+  </article>
+{% else %}
+  <p class="empty">Nothing here yet.</p>
+{% endfor %}
+{% endblock %}
