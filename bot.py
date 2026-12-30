@@ -1,6 +1,7 @@
 import os
 import time
 from datetime import datetime
+from reminder_logic import is_due
 
 import requests
 from dotenv import load_dotenv
@@ -49,14 +50,9 @@ def check_due():
     conn = connect()
     reminders = conn.execute("SELECT * FROM reminders WHERE active = 1").fetchall()
     for r in reminders:
-        hour, minute = map(int, r["remind_time"].split(":"))
-        due_at = now.replace(day=r["day_of_month"], hour=hour, minute=minute,
-                             second=0, microsecond=0)
-        if now < due_at:
-            continue  # not time yet
-
-        # The UNIQUE rule makes this insert a no-op if this month was already handled.
-        cursor = conn.execute(
+        if is_due(now, r["day_of_month"], r["remind_time"]):
+            # The UNIQUE rule makes this insert a no-op if this month was already handled.
+            cursor = conn.execute(
             "INSERT OR IGNORE INTO payments (reminder_id, period) VALUES (?, ?)",
             (r["id"], period),
         )
