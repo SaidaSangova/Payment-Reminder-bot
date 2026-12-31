@@ -9,6 +9,7 @@ whether each one was paid.
 - Duplicate reminders prevented by a database UNIQUE rule
 - Monthly summary: expected, received, still owed
 - Light and dark mode
+- Pause and resume reminders
 
 ## Tech stack
 Python, Flask, SQLite, Telegram Bot API (long polling), HTML/CSS (Jinja templates)
@@ -22,10 +23,15 @@ Python, Flask, SQLite, Telegram Bot API (long polling), HTML/CSS (Jinja template
 6. Send `/start` to your bot, put the chat ID in `.env` as `OWNER_CHAT_ID`, restart the bot
 
 ## Screenshots
-[add 2 screenshots: Home page and the Telegram message]
+
+![Home page](screenshots/home.png)
+![Telegram reminder](screenshots/telegram.png)
 
 ## What I learned
 I have learned: SQL constraints, HTTP/Telegram API, Git
 
 ## Status and next steps
 Local version works. Planned: tests, deployment, Telegram Mini App, payer invites.
+
+## Run tests
+`python -m pytest`
