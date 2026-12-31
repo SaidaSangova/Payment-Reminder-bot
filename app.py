@@ -122,3 +122,12 @@ def delete_reminder(reminder_id):
     conn.commit()
     conn.close()
     return redirect(url_for("reminders"))
+@app.route("/reminders/<int:reminder_id>/toggle", methods=["POST"])
+def toggle_reminder(reminder_id):
+    conn = connect()
+    conn.execute(
+        "UPDATE reminders SET active = 1 - active WHERE id = ?", (reminder_id,)
+    )
+    conn.commit()
+    conn.close()
+    return redirect(url_for("reminders"))
